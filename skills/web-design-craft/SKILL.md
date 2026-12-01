@@ -53,7 +53,7 @@ The bundled files were written for their own tooling. When one tells you to run 
 
 shadcn's defaults (the stock neutral palette, the preset fonts, the default radius, the Card-grid page) are the newest category average: a page assembled from untouched shadcn blocks is as recognizable as a purple gradient. Use shadcn for structure, behavior and accessibility; take every visual value from the plan's world (section 5, "Theme shadcn from the world").
 
-UI UX Pro Max's `--design-system` output is the category average: its style, palette and font pairing are exactly what every other generated page in that category would get. Keep its pattern, its "avoid" list, its UX rules and its checklist; treat its palette and fonts as the rut to name in section 3, not as the answer.
+UI UX Pro Max and Impeccable split the design decision. **UI UX Pro Max reads what is being built**: its product reasoning knows the product type, what its users expect, and which style family and page pattern suit it; that sets the direction in section 3. Its exact hex values and font pairing are the category average, though (purple and Inter for an AI product): keep the style family, the pattern, the "avoid" list, the UX rules and the checklist, and derive your own colors and faces. **Impeccable decides how well it's done**: its craft floor, playbooks and bans shape execution and veto surface treatments. When a recommended style collides with the slop catalog (glassmorphism, aurora gradients), keep what the style is for and drop the banned treatment.
 
 ## The gates
 
@@ -64,9 +64,9 @@ Each request runs through gates in order. A gate is done when its record exists:
 | G1 Brief | Audience, mode, job, constraints, stack; product reasoning from UI UX Pro Max | Brief block |
 | G2 Plan | Visual world, tokens sketch, section map, the guides and rules this build will apply | `design-plan.md` |
 | G3 Goldfish on the plan | Fresh reviewer reads the plan before any code exists; findings resolved | Plan review + resolutions |
-| G4 Build | Read the required references for this build, then write code to the system | Code |
+| G4 Build | Read the required references, build the tokens and the first screen, check that screen with a fresh reviewer, then build the rest | First-screen check + code |
 | G5 Render and measure | `render_check.py` at 375/768/1280 and dark; exercise the controls | report.json + screenshots |
-| G6 Goldfish on the result | Fresh reviewers judge screenshots and code against the rubrics; findings resolved | Review + resolutions |
+| G6 Goldfish on the result | A fresh visual reviewer each round until it's clean; one fresh code reviewer at the end; findings resolved | Review + resolutions |
 | G7 Deliver | Summary with direction, review changes, trade-offs and the sources ledger | Delivery note |
 
 ## 1. Route the request
@@ -85,12 +85,14 @@ Each request runs through gates in order. A gate is done when its record exists:
 
 ## 2. G1 Brief (the elephant holds the context)
 
-The building agent holds the context (the "elephant"). Infer what you can from the request, the codebase and any existing DESIGN.md, tokens or brand files; ask only for what you cannot infer, in one message.
+The building agent holds the context (the "elephant"). Infer what you can from the request, the codebase and any existing DESIGN.md, tokens or brand files; ask only for what you cannot infer, in one message. For Persuade and Experience surfaces with no imagery supplied, that message asks for it (photos, product screenshots, illustration, logo files); imagery decides more of the direction than anything else you can ask for.
 
 ```
 Who:         audience and the real scene of use (where, when, device, ambient light)
 Mode:        Persuade | Operate | Read | Experience
 Job:         the one thing this surface must achieve; what the first viewport must prove
+Product:     what kind of product this is (UI UX Pro Max's product type) and how it should feel: the user's own words if they gave any, otherwise three words for how the strongest products of this kind feel
+Assets:      logo, photos, product screenshots and illustration the user supplied or can supply; "none" if none
 Constraints: brand assets, required content, browser support, deadline
 Stack:       from the default-stack table below, after checking the project (package.json, components.json, framework files)
 Facts given: every claim, price, stat, name the user actually supplied, or read from a page the user pointed to (nothing else may appear)
@@ -116,7 +118,7 @@ Install dependencies with the project's package manager. The shadcn CLI and `npm
 Then, for new work:
 
 1. Read the mode file: `references/impeccable/mode-persuade.md`, `mode-operate.md` or `mode-read.md`. For Operate and Read also read `references/impeccable/operate.md`. For a feature whose task flow is unclear, read `references/impeccable/shape.md` and settle the flow before visuals.
-2. Run UI UX Pro Max product reasoning: `python3 <skill>/references/ui-ux-pro-max/scripts/search.py "<product> <audience> <2-3 keywords>" --design-system -f markdown`. Keep the pattern, section order ideas, "avoid" list and checklist. Record its style, palette and fonts as the rut for section 3.
+2. Run UI UX Pro Max product reasoning: `python3 <skill>/references/ui-ux-pro-max/scripts/search.py "<product> <audience> <the user's own words about the look, if any>" --design-system -f markdown`. Keep the product type it detected, its style recommendation, the pattern and section order, the "avoid" list and the checklist; they feed section 3. For the recommended style and one or two alternatives, run `search.py "<style name>" --domain style` to read their traits. Record its exact palette and fonts as the rut.
 3. If the user supplied research (interviews, survey results, analytics), read `references/anthropic-design/research-synthesis.md` and pull the findings into "Who" and "Job".
 
 **The brief wins.** If the user pins an aesthetic, era, font, palette or reference, honor it even when it appears in the slop catalog. Steering a clear brief toward your own taste is a failure, not a fix.
@@ -130,14 +132,15 @@ Choose the mode from the surface, not the company: a developer tool's landing pa
 - **Read**: docs, articles, help, changelogs. The visitor understands something. Structure for comprehension, then make reading pleasant.
 - **Experience**: portfolios, galleries, showcases. The work leads from the first viewport and the interface recedes.
 
-## 3. G2 Plan: choose a visual world and write it down
+## 3. G2 Plan: choose a direction from what is being built
 
-Skip the world choice for refinements; the incumbent world stands.
+Skip the direction for refinements; the incumbent look stands. The chosen direction is the plan's visual world; later sections call it "the world".
 
-1. **Name the rut.** Write the page this category always ships (for a SaaS: purple gradient hero, three icon cards, logo strip, pricing table), its predictable opposite, and what UI UX Pro Max proposed. All three are off the table unless the brief asks for them.
-2. **Mine the audience's world, not the tool.** List five to seven concrete things the audience knows by heart: printed matter, places, rituals, signage, publications, data graphics, objects. Ask "what would this be as a physical object?" and "what did this world look like before the web?". For each, note its ground color, type voice and one signature trait. If most come from one material family, keep digging. On Operate/Read surfaces don't costume the UI as the user's instrument (a fake terminal for developers, a cockpit for analysts); draw on the audience's graphic traditions.
-3. **Commit to one** and derive palette, type pairing, shape language, texture, motion character and imagery from it.
-4. **Choose light or dark from the use scene**, never from the category.
+1. **Name the rut.** Write the page this category always ships (for a SaaS: purple gradient hero, three icon cards, logo strip, pricing table) and its predictable opposite. UI UX Pro Max's exact palette and fonts belong here too; its style family and pattern do not. All of these are off the table unless the brief asks for them.
+2. **Start from the product.** From the brief's "Product" line, UI UX Pro Max's style recommendation and pattern, and the product's own truth (what it does, what it shows, what it promises), set the direction: style family, how it should feel, how much color and contrast, imagery or product visuals, and for Persuade and Experience the one memorable moment. Test it against the category: beside the strongest real products of this kind it should belong among them, look good to the people it's for, and still be recognizably itself. Distinctive but wrong for the product (a heritage-firm look for an AI platform, a toy look for a bank) is a failed direction, not a bold one. Decide imagery here, from the brief's "Assets" line: with no photos, pick a direction that carries without them (type, color, the product's own interface, honest illustration) instead of planning placeholder slots a reviewer will find empty.
+3. **Optionally, one signature from the audience.** A motif, a type habit or a color from something the audience knows by heart can make the direction unmistakably this product's. It decorates the direction; it never sets the ground, the palette or the overall look. On Operate/Read surfaces don't costume the UI as the user's instrument (a fake terminal for developers, a cockpit for analysts).
+4. **Commit** and derive palette, type pairing, shape language, texture, motion character and imagery from the direction.
+5. **Choose light or dark from the use scene and the product**, never by habit.
 
 Product cues that usually hold (the brief overrides them): finance leans on restraint, tabular numerals and plain language; B2B tools on density and one action accent; e-commerce on product imagery; health on calm, legible, generous spacing; editorial on measure and rhythm; portfolios on the work filling the first viewport; kids and games earn bolder color and motion, still with real contrast.
 
@@ -145,9 +148,10 @@ Product cues that usually hold (the brief overrides them): finance leans on rest
 
 ```
 Brief:        the G1 block
-Rut:          the category default, its opposite, UI UX Pro Max's proposal
-World:        the chosen world in one line, and the two runners-up with why they lost
+Rut:          the category default, its opposite, UI UX Pro Max's exact palette and fonts
+World:        the direction in one line (style family, feel, where it came from: brief, UI UX Pro Max, product truth), the optional audience signature, and two alternatives with why they lost
 Tokens:       ground, ink, accent, semantic colors (with computed contrast ratios), display and text faces, radius, spacing rhythm, motion character
+Imagery:      what the page shows and where it comes from (the user's assets, the product's own UI built as real markup, illustration the build can honestly author), or how the direction carries with none
 Sections:     ordered list of what appears, with the first viewport described concretely
 Copy:         headline and primary CTA drafts; every claim traced to "Facts given" or marked as a placeholder
 Components:   the shadcn components each section uses (Button, NavigationMenu, Sheet, Accordion, Card...), and where custom markup is needed instead
@@ -165,12 +169,13 @@ The elephant can't see its own defaults in a plan any better than in a page; it 
 
 1. **Paraphrase.** In its own words: who this is for, what the page must do, what it will look like. A section it can't paraphrase is a Blocker.
 2. **Rut test.** Is the chosen world the category default in disguise? Name any slop-catalog item the plan would produce.
-3. **Brief fit.** Does every section serve the stated audience, mode and job? Anything required missing?
-4. **Zoom out.** Is anything there that the job doesn't need? Anything over-built for the mode?
-5. **Truth.** Any claim, number, testimonial or logo not traceable to "Facts given"?
-6. **Feasibility and access.** Do the planned contrast ratios pass? Is the type scale legible on a phone? Do the chosen platform features have fallbacks where needed?
+3. **Product fit and appeal.** Name the kind of product. Would this direction look at home among the strongest real products of that kind, and would the people it's for find it attractive? A direction that is distinctive but wrong for the product, or likely to render flat and dull, is a Blocker.
+4. **Brief fit.** Does every section serve the stated audience, mode and job? Anything required missing?
+5. **Zoom out.** Is anything there that the job doesn't need? Anything over-built for the mode?
+6. **Truth.** Any claim, number, testimonial or logo not traceable to "Facts given"?
+7. **Feasibility and access.** Do the planned contrast ratios pass? Is the type scale legible on a phone? Do the chosen platform features have fallbacks where needed?
 
-**Without a subagent tool:** do a cold read of the plan file only, answer the six questions literally, and tell the user it was a self-review, not an independent one.
+**Without a subagent tool:** do a cold read of the plan file only, answer the seven questions literally, and tell the user it was a self-review, not an independent one.
 
 Resolve each finding as in section 5's G6 (Fix / Contest / Escalate / Decline), update `design-plan.md`, and move on. One round, plus one re-check only if a Blocker changed the world or the sections. Escalations go to the user in one message before building; if the user is unavailable, choose the conservative option and list it in the delivery.
 
@@ -207,6 +212,8 @@ Note what you read; it goes in the sources ledger at delivery.
 ### G4 Build to the system
 
 The defaults below are the floor the references elaborate on; the references win when they're more specific.
+
+**First screen first.** Build the tokens, the fonts and the first viewport (for an app screen: the shell and its main view) before anything else, and render it at 375 and 1280 (`render_check.py`, or a browser tool). Then spawn one fresh visual goldfish with only those screenshots and the brief block, and ask rubric items 1 and 2 of G6 (first two seconds; looks good and looks like this product). A direction that fails here is cheap to change: change it, update `design-plan.md`, and re-check once. Build the remaining sections only after the first screen passes. The whole-page reviews in G6 then judge execution, not direction.
 
 **Tokens first.** Every visual value is a token; components use semantic utilities (`bg-primary`, `text-muted-foreground`), never stock palette classes or raw hex. Check for existing token names before inventing new ones.
 
@@ -278,21 +285,26 @@ Look at every screenshot. Fix everything one look reveals before rendering again
 
 ### G6 Goldfish review of the result
 
-Spawn two fresh read-only reviewers in parallel (one for a refinement). Give each only what's listed, never your reasoning or the conversation:
+Two fresh read-only reviewers with different jobs and different timing. The visual goldfish runs every round, because looks are what change between rounds. The code goldfish runs once, after the visual rounds stop: its findings are fixed and re-rendered (G5), with no new review round unless a fix changes what a visitor sees. A refinement gets the visual goldfish only, plus the code goldfish when the change touched logic, state or markup structure. Give each only what's listed, never your reasoning or the conversation:
 
 - **Visual goldfish**: the screenshots, the brief block (not the full plan, so it judges what a visitor sees), `references/impeccable/critique-rubric.md`, `references/anthropic-design/design-critique.md`, section 9 of this file, and `references/ui-ux-pro-max/pro-rules.md` (its pre-delivery checklist). Rubric below.
-- **Code goldfish**: the source files, `report.json`, `references/vercel/web-interface-guidelines/command.md`, `references/anthropic-design/accessibility-review.md`, the Critical Rules of `references/shadcn/UPSTREAM-SKILL.md` with its `rules/` files, §8 of `references/tailwind/tailwind-v4.md`, and for React the Vercel rule index files. It reports in `file:line - issue -> fix` form, and also flags preset shadcn values left in the global CSS.
+- **Code goldfish**: the source files, `report.json`, `references/vercel/web-interface-guidelines/command.md`, `references/anthropic-design/accessibility-review.md`, the Critical Rules of `references/shadcn/UPSTREAM-SKILL.md` with its `rules/` files, §8 of `references/tailwind/tailwind-v4.md`, and for React the Vercel rule index files. It reports in `file:line - issue -> fix` form, and also flags preset shadcn values left in the global CSS. It takes `report.json` as measured and doesn't re-check what it already reports (overflow, console errors, headings, targets, fonts, slop tells, stock classes).
 
 Visual rubric:
 
 1. **First two seconds.** What draws the eye first, and is that right? Is the purpose obvious? Would a stranger guess this was AI-generated? Name the tells.
-2. **Brief fit.** Serves the audience, mode and job? Every required element present and findable?
-3. **Hierarchy and layout.** Reading order, emphasis, rhythm, alignment, density for the mode.
-4. **Consistency.** Tokens, type, radius, icons and behavior applied evenly.
-5. **Accessibility.** Contrast, focus, targets, text size, labels.
-6. **Copy.** Specific, human, consistent; no buzzwords; no invented facts.
+2. **Looks good, and looks like this product.** Is it attractive to the people it's for? Would it hold up beside the strongest real products of this kind, and does it read as that kind of product? Flat, dull, low-contrast or wrong for the category is Major even when nothing is technically broken.
+3. **Brief fit.** Serves the audience, mode and job? Every required element present and findable?
+4. **Hierarchy and layout.** Reading order, emphasis, rhythm, alignment, density for the mode.
+5. **Consistency.** Tokens, type, radius, icons and behavior applied evenly.
+6. **Accessibility.** Contrast, focus, targets, text size, labels.
+7. **Copy.** Specific, human, consistent; no buzzwords; no invented facts.
 
-Each finding: severity (Blocker / Major / Nit), where, what's wrong, a concrete fix.
+Each finding: severity, where, what's wrong, a concrete fix. Severity is about the visitor, for both reviewers and for the plan review in G3:
+
+- **Blocker**: a visitor can't do the job, or something is broken, inaccessible or untrue.
+- **Major**: a visitor would notice and think less of it: looks wrong for the product, dull, confusing, hard to use on a phone.
+- **Nit**: everything else, including rule and convention breaches no visitor would notice, unless they cause a bug.
 
 **Without a subagent tool:** look at the screenshots before re-reading any code, answer both rubrics literally, and tell the user it was a self-review.
 
@@ -305,7 +317,7 @@ Each finding: severity (Blocker / Major / Nit), where, what's wrong, a concrete 
 
 Don't add things only to satisfy a reviewer who lacks context a real visitor would have, and never contest a comprehension gap: if a fresh reader can't tell what the page is for, the page is missing something.
 
-**When to stop:** two consecutive rounds with no unsettled Blocker or Major, or three rounds at most. Re-render (G5) after each round of fixes. Then list open findings by severity.
+**When to stop:** the first visual round with no unsettled Blocker or Major, or three visual rounds at most. Re-render (G5) after each round of fixes. Then run the code goldfish, fix, re-render, and list open findings by severity.
 
 ## 6. Critique and audit
 
@@ -341,7 +353,7 @@ Defaults generators reach for when nothing forces a choice. A brief can ask for 
 
 ## 10. G7 Deliver
 
-Before handing over, confirm on the rendered result: brief honored and the world visible; nothing from section 9 unless asked; no overflow at any width; contrast passes in every theme; full keyboard path with visible focus; all states designed; semantic HTML; tokens used consistently; real fonts load; images sized; motion handles reduced-motion; copy specific with no invented facts; controls exercised; browser surfaces themed; both goldfish reviews done or self-review disclosed.
+Before handing over, confirm on the rendered result: brief honored and the world visible; it looks good and at home among the strongest products of its kind; nothing from section 9 unless asked; no overflow at any width; contrast passes in every theme; full keyboard path with visible focus; all states designed; semantic HTML; tokens used consistently; real fonts load; images sized; motion handles reduced-motion; copy specific with no invented facts; controls exercised; browser surfaces themed; the first-screen check, the plan review and the result reviews done, or self-review disclosed.
 
 Then tell the user, briefly: the direction and why; what the plan review and result review changed; open trade-offs and placeholders they must fill; and the sources ledger, so they can see every source was applied:
 

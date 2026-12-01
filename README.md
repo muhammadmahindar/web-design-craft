@@ -24,14 +24,14 @@ Everything is read from `skills/web-design-craft/references/`, so the guidance w
 | Gate | What happens |
 |---|---|
 | G1 Brief | Audience, surface mode (Persuade, Operate, Read, Experience), the page's one job, constraints, stack, and the facts you supplied |
-| G2 Plan | A visual world taken from the audience's world, not the category default; tokens mapped onto shadcn's variables; sections, components and the guides each feature needs, written to `design-plan.md` |
-| G3 Goldfish on the plan | A reviewer with no memory of the conversation paraphrases the plan and checks it for category defaults, scope creep, invented claims and contrast before any code exists |
-| G4 Build | Required reading per feature (Tailwind, shadcn rules, Impeccable playbooks, Modern Web Guidance, Vercel rules), then a build on themed shadcn components |
+| G2 Plan | A direction taken from what's being built: UI UX Pro Max reads the product type and suits a style family to it, Impeccable sets the quality bar and vetoes AI-slop treatments. Imagery is decided up front. Tokens are mapped onto shadcn's variables; sections, components and the guides each feature needs are written to `design-plan.md` |
+| G3 Goldfish on the plan | A reviewer with no memory of the conversation paraphrases the plan and checks it for category defaults, fit and appeal for this kind of product, scope creep, invented claims and contrast before any code exists |
+| G4 Build | Required reading per feature (Tailwind, shadcn rules, Impeccable playbooks, Modern Web Guidance, Vercel rules). The tokens and first screen are built first and checked by a fresh reviewer before the rest is built on themed shadcn components |
 | G5 Render and measure | `scripts/render_check.py` screenshots 375/768/1280px in light and dark, and reports overflow, errors, heading structure, small targets, failed fonts, slop tells and stock Tailwind classes |
-| G6 Goldfish on the result | A visual reviewer and a code reviewer in fresh contexts; every finding is fixed, contested with evidence, or escalated to you |
+| G6 Goldfish on the result | A fresh visual reviewer each round until a round is clean (three at most), then one fresh code reviewer. Severity is judged by what a visitor would notice. Every finding is fixed, contested with evidence, or escalated to you |
 | G7 Deliver | Direction, what the reviews changed, open trade-offs, and a list of every source applied |
 
-Default stack: shadcn/ui on Tailwind CSS v4, with Next.js for marketing sites and Vite for app screens. An existing project keeps its own stack, and a request for a single HTML file uses Tailwind's browser build. The skill themes shadcn from the chosen visual world, because untouched shadcn defaults are now an AI look of their own.
+Default stack: shadcn/ui on Tailwind CSS v4, with Next.js for marketing sites and Vite for app screens. An existing project keeps its own stack, and a request for a single HTML file uses Tailwind's browser build. The skill themes shadcn from the chosen direction, because untouched shadcn defaults are now an AI look of their own.
 
 It also covers design critiques, code audits, UX copy and developer handoff specs.
 
