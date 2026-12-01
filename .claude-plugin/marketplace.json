@@ -1,0 +1,13 @@
+{
+  "name": "web-design-craft",
+  "owner": { "name": "Muhammad Mahin Dar" },
+  "plugins": [
+    {
+      "name": "web-design-craft",
+      "source": "./",
+      "description": "Design, build, critique and polish web interfaces that look deliberately crafted rather than AI-generated.",
+      "version": "1.0.0",
+      "category": "design"
+    }
+  ]
+}
