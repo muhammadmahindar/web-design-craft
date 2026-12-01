@@ -1,102 +1,239 @@
 ---
 name: web-design-craft
-description: Design, build, critique and polish web interfaces so they look deliberately crafted rather than AI-generated - landing pages, dashboards, app screens, components, forms, design systems and React/Next.js UIs. Merges Impeccable and UI UX Pro Max (anti-AI-slop taste), Chrome Modern Web Guidance (modern HTML/CSS/JS), Vercel agent skills (React performance, composition, web interface rules), Anthropic's design plugin (critique, UX copy, handoff, accessibility) and the Elephant-Goldfish fresh-eyes review loop. Use this whenever the user asks to build, redesign, restyle, polish, review, critique or audit any UI, page, screen or component, writes frontend HTML/CSS/React, or says a design looks generic, bland, templated or AI-made, even if they never say the word design.
+description: Design, build, critique and polish web interfaces so they look deliberately crafted rather than AI-generated - landing pages, dashboards, app screens, components, forms, design systems and React/Next.js UIs. Builds with shadcn/ui on Tailwind CSS v4 by default, themed from a chosen visual world so it never looks like stock shadcn. Bundles and automatically applies the official shadcn skill, a Tailwind v4 guide, Impeccable and UI UX Pro Max (anti-AI-slop taste and UX rules), Chrome Modern Web Guidance (214 modern HTML/CSS/JS guides), every Vercel React/UI agent skill (React best practices, composition patterns, view transitions, React Native, Web Interface Guidelines, writing guidelines), Anthropic's design plugin (critique, accessibility, UX copy, handoff, design systems) and the Elephant-Goldfish fresh-eyes review, run on the plan before building and on the result after. Use this whenever the user asks to build, redesign, restyle, polish, review, critique or audit any UI, page, screen or component, writes frontend HTML/CSS/React, or says a design looks generic, bland, templated or AI-made, even if they never say the word design and never name any of these sources.
 ---
 
 # Web Design Craft
 
-One skill for building interfaces that a stranger would not guess were generated. It combines six sources into a single workflow:
+One skill for interfaces a stranger would not guess were generated. Models drift to the statistical middle: every unforced choice (font, palette, layout, copy) lands on the same defaults, and those defaults are what read as "AI-made". This skill makes each choice deliberate, checks the plan with fresh eyes before any code exists, builds against the bundled rulebooks, and checks the result with fresh eyes again.
 
-| Source | What it contributes here |
+The user never has to name a source, a checklist or a review step. Everything below runs because the task is UI work. That is the point of the skill: the user asks for a page, and gets the brief, the plan review, the platform guides, the React rules, the render check and the critique without asking for any of them.
+
+## The bundled sources
+
+Everything lives under `references/` beside this file (call this folder `<skill>`). Read files from there; nothing needs the network.
+
+| Source | Folder | What it is for |
+|---|---|---|
+| shadcn/ui (official skill) | `references/shadcn/` | The component layer: CLI, component selection, composition, forms, icons, styling rules, theming, design-system mapping |
+| Tailwind CSS v4 | `references/tailwind/tailwind-v4.md` | The styling layer: setup per project type, `@theme` tokens, the shadcn variable bridge, utilities for the craft floor, dark mode |
+| Impeccable (pbakaus) | `references/impeccable/` | Surface modes, craft floor and bans, topical playbooks (typeset, layout, colorize, animate, harden, adapt, optimize, polish...), critique heuristics |
+| UI UX Pro Max (nextlevelbuilder) | `references/ui-ux-pro-max/` | Offline search tool over product patterns, 141 UX rules, stack guidelines, chart and icon guidance; quick-reference and pro-rules checklists |
+| Modern Web Guidance (GoogleChrome) | `references/modern-web-guidance/` | 214 guides for native HTML/CSS/JS patterns with Baseline status and fallbacks; `INDEX.md` lists them |
+| Vercel agent skills | `references/vercel/` | React/Next.js performance rules, composition patterns, view transitions, React Native rules, Web Interface Guidelines, writing guidelines |
+| Anthropic design plugin | `references/anthropic-design/` | Critique, accessibility review, UX copy, handoff, design system, user research, research synthesis |
+| Elephant-Goldfish Model (google) | `references/egm/` | Reviewer personas (comprehension, zoom-out, design critic, inventive catalyst) used in both goldfish reviews |
+
+### Commands the upstream files mention
+
+The bundled files were written for their own tooling. When one tells you to run something, use the substitute:
+
+| The file says | Do this instead |
 |---|---|
-| Impeccable (pbakaus/impeccable) | Surface modes, the "visual world" method, the craft floor, the AI-slop tell catalog |
-| UI UX Pro Max (nextlevelbuilder) | Priority order for UX rules, product-type reasoning, pre-delivery checklist |
-| Chrome Modern Web Guidance (GoogleChrome) | Modern CSS architecture, native HTML primitives, Baseline fallback policy, accessibility rules |
-| Vercel agent skills | React/Next.js performance priorities, composition patterns, Web Interface Guidelines |
-| Anthropic design plugin | Critique framework, UX copy patterns, handoff specs, accessibility review |
-| Elephant-Goldfish Model (google) | Build with full context, review with fresh eyes, resolve findings with evidence |
+| `impeccable shot <page>` | `python3 <skill>/scripts/render_check.py <file or URL> --out <dir>` |
+| `impeccable detect ...` | The slop tells in `render_check.py` output, plus a manual pass against section 9. If the user allows npm, `npx impeccable detect <file or URL>` adds deterministic rules. |
+| `impeccable font-fetch <Family>` | Load the family from Google Fonts or self-host it; never fall back to the nearest installed font for a display face |
+| `impeccable critique-storage`, `audit-storage`, `motion-capture`, `concept-seed`, `comp-*`, `live*`, PRODUCT.md / DESIGN.md flows | Not bundled. Keep findings in the review notes; use section 3's visual-world method for direction |
+| `npx modern-web-guidance search/retrieve "<id>"` | Search `references/modern-web-guidance/INDEX.md`, then read `guides/<area>/<id>.md` |
+| `python scripts/search.py ...` (UI UX Pro Max) | `python3 <skill>/references/ui-ux-pro-max/scripts/search.py ...` (stdlib only) |
+| Writing guidelines "fetch from URL" | Read `references/vercel/writing-guidelines/command.md` (bundled snapshot) |
+| A link to `new-work.md`, `critique.md` or `init.md` | Sections 3, 6 and 2 of this file |
+| The shadcn skill's injected `` !`npx shadcn@latest info --json` `` block, or a link to `./SKILL.md` or `../SKILL.md` inside a `references/` folder | Run `npx shadcn@latest info --json` yourself in the project; read `references/shadcn/UPSTREAM-SKILL.md` |
+| `npx shadcn@latest docs <component>` then "fetch the URLs" | Do it when network is available. Offline, use the component source the CLI installed in `components/ui/` and the rule files |
 
-The core belief: models drift to the statistical middle. Every unforced choice (font, palette, layout, copy) lands on the same defaults, and those defaults are what make UI read as "AI-made". This skill makes each of those choices deliberate, then checks the result with eyes that have not seen the reasoning.
+### When sources disagree
+
+1. The user's brief and explicit choices
+2. Accessibility (contrast, focus, labels, keyboard, motion safety)
+3. Impeccable's bans and the slop catalog (section 9)
+4. shadcn rules for which component to use and how to compose it; Tailwind conventions for styling
+5. Modern Web Guidance on platform correctness and fallbacks (for what shadcn doesn't cover: layout, CSS, forms semantics, performance, plain-HTML builds)
+6. Vercel rules on React performance and composition
+7. UI UX Pro Max suggestions
+
+shadcn's defaults (the stock neutral palette, the preset fonts, the default radius, the Card-grid page) are the newest category average: a page assembled from untouched shadcn blocks is as recognizable as a purple gradient. Use shadcn for structure, behavior and accessibility; take every visual value from the plan's world (section 5, "Theme shadcn from the world").
+
+UI UX Pro Max's `--design-system` output is the category average: its style, palette and font pairing are exactly what every other generated page in that category would get. Keep its pattern, its "avoid" list, its UX rules and its checklist; treat its palette and fonts as the rut to name in section 3, not as the answer.
+
+## The gates
+
+Each request runs through gates in order. A gate is done when its record exists: a written brief, a plan, a review with resolved findings, a render report. Don't skip a gate because the user didn't ask for it; they hired the skill so they wouldn't have to. Scale the depth to the request (section 1), never the existence of the gate.
+
+| Gate | What happens | Record |
+|---|---|---|
+| G1 Brief | Audience, mode, job, constraints, stack; product reasoning from UI UX Pro Max | Brief block |
+| G2 Plan | Visual world, tokens sketch, section map, the guides and rules this build will apply | `design-plan.md` |
+| G3 Goldfish on the plan | Fresh reviewer reads the plan before any code exists; findings resolved | Plan review + resolutions |
+| G4 Build | Read the required references for this build, then write code to the system | Code |
+| G5 Render and measure | `render_check.py` at 375/768/1280 and dark; exercise the controls | report.json + screenshots |
+| G6 Goldfish on the result | Fresh reviewers judge screenshots and code against the rubrics; findings resolved | Review + resolutions |
+| G7 Deliver | Summary with direction, review changes, trade-offs and the sources ledger | Delivery note |
 
 ## 1. Route the request
 
-Pick the path that matches what was asked, and do only that path.
-
-| Request | Path |
+| Request | Gates |
 |---|---|
-| New page, screen, site or redesign | Full workflow (sections 2-7) |
-| Change part of an existing UI ("make the pricing cards bolder", "fix the spacing") | Refinement: read the existing code and tokens, keep the identity, change only the target, then run the craft floor (section 5) |
-| "Review / critique / what do you think of this" | Critique (section 8). Don't edit unless asked. |
-| "Audit this code / check accessibility" | Code audit (section 8) |
-| Button labels, errors, empty states, onboarding text | UX copy (section 9) |
-| "Spec this for the developers" | Handoff (section 10) |
+| New page, screen, site, app view or redesign | All, G1 to G7 |
+| Refinement of existing UI ("make the cards bolder", "fix the spacing") | G1 short brief (from the existing code), G4 with the references for the touched area, G5, G6 single reviewer, G7. Skip G2-G3 unless the change alters the visual world. |
+| "Review / critique / what do you think" | Critique (section 6). Render first if it's code or a URL. Don't edit unless asked. |
+| "Audit this code / check accessibility" | Code audit (section 6) |
+| Button labels, errors, empty states, onboarding text | UX copy (section 7) |
+| "Spec this for developers" | Handoff (section 8) |
+| Tokens, components, "set up our design system" | G1, G2, then `references/anthropic-design/design-system.md` and `references/impeccable/extract.md` |
 
 **Refinement preserves, redesign replaces.** In a refinement keep the incumbent look, behavior, copy and everything outside scope; ask before replacing factual copy or adding claims. In a redesign keep product truth, content, function and constraints, but treat the old look as evidence of what not to repeat. Never split the difference by polishing a look the user asked to replace.
 
-## 2. Elephant phase: write the brief before any code
+## 2. G1 Brief (the elephant holds the context)
 
-The building agent holds the context (the "elephant"). Before writing markup, settle a short brief. Infer what you can from the request, the codebase and any existing DESIGN.md / tokens / brand files; ask only for what you genuinely cannot infer, in one message.
+The building agent holds the context (the "elephant"). Infer what you can from the request, the codebase and any existing DESIGN.md, tokens or brand files; ask only for what you cannot infer, in one message.
 
 ```
-Who:        the audience and the real scene of use (where, when, on what device, in what light)
-Mode:       Persuade | Operate | Read | Experience (see below)
-Job:        the one thing this surface must achieve, and what it must prove in the first viewport
-World:      the visual world chosen in section 3, in one line
-Constraints: brand assets, required content, browser support, stack, deadline
-Stack:      detected from the project (package.json, framework files); never assume one
+Who:         audience and the real scene of use (where, when, device, ambient light)
+Mode:        Persuade | Operate | Read | Experience
+Job:         the one thing this surface must achieve; what the first viewport must prove
+Constraints: brand assets, required content, browser support, deadline
+Stack:       from the default-stack table below, after checking the project (package.json, components.json, framework files)
+Facts given: every claim, price, stat, name the user actually supplied, or read from a page the user pointed to (nothing else may appear)
 ```
 
-**The brief wins.** If the user pins an aesthetic, era, font, palette or reference, honor it even when it appears in the slop catalog below. Steering a clear brief toward your own taste is a failure, not a fix.
+### The default stack: shadcn/ui on Tailwind CSS v4
+
+Build with shadcn/ui and Tailwind unless the situation says otherwise:
+
+| Situation | Stack |
+|---|---|
+| New project, app screen, dashboard or tool | `npx shadcn@latest init --template vite --name <app>` (React + Vite + Tailwind v4 + shadcn) |
+| New marketing site, landing page or anything that needs SEO or several routes | `npx shadcn@latest init --template next --name <app>` |
+| Existing React project with Tailwind, no shadcn | `npx shadcn@latest init` in the project (it's additive), then add components |
+| Existing project with shadcn (`components.json`) | Use it: `npx shadcn@latest info --json` for aliases, base (radix or base), icon library, Tailwind version and CSS file |
+| Existing project on another styling system (CSS modules, styled-components, MUI...) | Refinement: keep the incumbent. New surface: ask once whether to add Tailwind + shadcn; if no answer, keep the incumbent. Never migrate silently. |
+| Vue, Nuxt or Svelte project | Tailwind v4 plus the community port (shadcn-vue, shadcn-svelte) if the project uses it or the user agrees; apply the same rules |
+| User explicitly wants one HTML file or no build step | Tailwind's browser build (`references/tailwind/tailwind-v4.md` §1) with shadcn's token names and component anatomy written by hand; say it's prototype-grade and give the CLI build command |
+| The user names another stack | The user's stack wins |
+
+Install dependencies with the project's package manager. The shadcn CLI and `npm install` need network; if it's blocked, ask the user to allow it rather than hand-copying component sources from the web.
+
+Then, for new work:
+
+1. Read the mode file: `references/impeccable/mode-persuade.md`, `mode-operate.md` or `mode-read.md`. For Operate and Read also read `references/impeccable/operate.md`. For a feature whose task flow is unclear, read `references/impeccable/shape.md` and settle the flow before visuals.
+2. Run UI UX Pro Max product reasoning: `python3 <skill>/references/ui-ux-pro-max/scripts/search.py "<product> <audience> <2-3 keywords>" --design-system -f markdown`. Keep the pattern, section order ideas, "avoid" list and checklist. Record its style, palette and fonts as the rut for section 3.
+3. If the user supplied research (interviews, survey results, analytics), read `references/anthropic-design/research-synthesis.md` and pull the findings into "Who" and "Job".
+
+**The brief wins.** If the user pins an aesthetic, era, font, palette or reference, honor it even when it appears in the slop catalog. Steering a clear brief toward your own taste is a failure, not a fix.
 
 ### Surface modes
 
-The mode describes what success looks like for the visitor, and it sets how much ambition to spend. Choose it from the surface, not the company: a developer tool's landing page is still Persuade; a fashion brand's docs are still Read.
+Choose the mode from the surface, not the company: a developer tool's landing page is still Persuade; a fashion brand's docs are still Read.
 
-- **Persuade** - landing pages, marketing, pricing, campaigns. The visitor decides and acts. Full commitment: a distinct point of view, real imagery, one memorable moment.
-- **Operate** - dashboards, admin, editors, settings, internal tools. The visitor completes tasks. Scanability, density, consistency and familiar patterns outrank expression; the brand lives in precise details (type, numerals, focus states, empty states).
-- **Read** - docs, articles, help, changelogs. The visitor understands something. Structure for comprehension, then make reading pleasant: measure, rhythm, navigation.
-- **Experience** - portfolios, galleries, showcases. The work leads from the first viewport and the interface recedes.
+- **Persuade**: landing, marketing, pricing, campaigns. The visitor decides and acts. Full commitment: a point of view, real imagery, one memorable moment.
+- **Operate**: dashboards, admin, editors, settings, tools. The visitor completes tasks. Scanability, density, consistency and familiar patterns outrank expression; the brand lives in precise details.
+- **Read**: docs, articles, help, changelogs. The visitor understands something. Structure for comprehension, then make reading pleasant.
+- **Experience**: portfolios, galleries, showcases. The work leads from the first viewport and the interface recedes.
 
-## 3. Choose a visual world (the anti-default method)
+## 3. G2 Plan: choose a visual world and write it down
 
-Skip this section for refinements; the incumbent world stands.
+Skip the world choice for refinements; the incumbent world stands.
 
-1. **Name the rut.** Write down the page this category always ships (for a SaaS: purple gradient hero, three icon cards, logo strip, pricing table) and its predictable opposite. Both are off the table unless the brief asks for them.
-2. **Mine the audience's world, not the tool.** List five to seven concrete things the audience knows by heart: printed matter, places, rituals, signage, publications, data graphics, objects. Ask "what would this be as a physical object?" and "what did this world look like before the web?". For each, note its ground color, its type voice and its one signature trait. If most candidates come from one material family, keep digging.
-   - On Operate/Read surfaces, avoid costuming the UI as the instrument the user operates (a fake terminal for developers, a fake cockpit for analysts). Draw on the audience's graphic traditions instead.
-3. **Commit to one** and derive the system from it: palette, type pairing, shape language, texture, motion character, imagery. Record it as tokens (section 4) so later screens stay consistent.
-4. **Choose light or dark from the use scene** (who, where, what ambient light), never from the category ("dev tools are dark").
+1. **Name the rut.** Write the page this category always ships (for a SaaS: purple gradient hero, three icon cards, logo strip, pricing table), its predictable opposite, and what UI UX Pro Max proposed. All three are off the table unless the brief asks for them.
+2. **Mine the audience's world, not the tool.** List five to seven concrete things the audience knows by heart: printed matter, places, rituals, signage, publications, data graphics, objects. Ask "what would this be as a physical object?" and "what did this world look like before the web?". For each, note its ground color, type voice and one signature trait. If most come from one material family, keep digging. On Operate/Read surfaces don't costume the UI as the user's instrument (a fake terminal for developers, a cockpit for analysts); draw on the audience's graphic traditions.
+3. **Commit to one** and derive palette, type pairing, shape language, texture, motion character and imagery from it.
+4. **Choose light or dark from the use scene**, never from the category.
 
-Product cues that usually hold (the brief overrides them):
+Product cues that usually hold (the brief overrides them): finance leans on restraint, tabular numerals and plain language; B2B tools on density and one action accent; e-commerce on product imagery; health on calm, legible, generous spacing; editorial on measure and rhythm; portfolios on the work filling the first viewport; kids and games earn bolder color and motion, still with real contrast.
 
-| Product | Lean toward |
+**Write `design-plan.md`** (in the project, or in a scratch folder if the user wouldn't want it committed). Keep it to about a page:
+
+```
+Brief:        the G1 block
+Rut:          the category default, its opposite, UI UX Pro Max's proposal
+World:        the chosen world in one line, and the two runners-up with why they lost
+Tokens:       ground, ink, accent, semantic colors (with computed contrast ratios), display and text faces, radius, spacing rhythm, motion character
+Sections:     ordered list of what appears, with the first viewport described concretely
+Copy:         headline and primary CTA drafts; every claim traced to "Facts given" or marked as a placeholder
+Components:   the shadcn components each section uses (Button, NavigationMenu, Sheet, Accordion, Card...), and where custom markup is needed instead
+Token map:    world tokens -> shadcn variables (--background, --foreground, --primary, --muted, --accent, --border, --ring, --radius, chart colors) and the fonts behind --font-sans and the display face
+Platform:     the capabilities this build needs (dialog, popover, table, form validation, container queries, view transitions...) and the Modern Web Guidance guide for each
+Stack rules:  the setup command from the default-stack table, and the Vercel rule IDs that apply to this build
+Risks:        what could go generic, inaccessible or slow, and how the plan prevents it
+```
+
+## 4. G3 Goldfish review of the plan (before any code)
+
+The elephant can't see its own defaults in a plan any better than in a page; it remembers what it meant. A plan that is generic, confusing or built on invented facts is cheap to fix now and expensive after 600 lines of CSS. So the plan gets a goldfish: a reviewer with no memory of the conversation.
+
+**With a subagent tool** (Claude Code: `Agent`): spawn one fresh read-only reviewer. Give it only: the path to `design-plan.md`, the paths to `references/egm/comprehension.md`, `references/egm/zoom_out.md` and `references/egm/design_critic.md` (tell it to adopt those personas in turn), `references/impeccable/craft-floor.md` (the Refuse list), and section 9 of this file. Never pass your reasoning, the conversation or your opinion of the plan. Ask it to answer, with severity (Blocker / Major / Nit), location and a concrete fix for each finding:
+
+1. **Paraphrase.** In its own words: who this is for, what the page must do, what it will look like. A section it can't paraphrase is a Blocker.
+2. **Rut test.** Is the chosen world the category default in disguise? Name any slop-catalog item the plan would produce.
+3. **Brief fit.** Does every section serve the stated audience, mode and job? Anything required missing?
+4. **Zoom out.** Is anything there that the job doesn't need? Anything over-built for the mode?
+5. **Truth.** Any claim, number, testimonial or logo not traceable to "Facts given"?
+6. **Feasibility and access.** Do the planned contrast ratios pass? Is the type scale legible on a phone? Do the chosen platform features have fallbacks where needed?
+
+**Without a subagent tool:** do a cold read of the plan file only, answer the six questions literally, and tell the user it was a self-review, not an independent one.
+
+Resolve each finding as in section 5's G6 (Fix / Contest / Escalate / Decline), update `design-plan.md`, and move on. One round, plus one re-check only if a Blocker changed the world or the sections. Escalations go to the user in one message before building; if the user is unavailable, choose the conservative option and list it in the delivery.
+
+## 5. G4-G6 Build, render, review
+
+### G4 Required reading for this build
+
+Read these before writing the code they govern. They are what turns the plan into code that follows each source; skipping them is how the sources get dropped.
+
+| When | Read |
 |---|---|
-| Finance, banking, insurance | Trust through restraint: strong hierarchy, tabular numerals, sober accent, plain-language copy, no hype motion |
-| B2B tools, dashboards | Operate mode: density, neutral surfaces, one accent reserved for action and state |
-| E-commerce | Product imagery leads; type and color recede; fast, clear purchase path |
-| Health, wellness | Calm palette, high legibility, generous spacing, reassuring copy |
-| Editorial, docs | Read mode: excellent measure and rhythm, minimal chrome |
-| Portfolio, creative | Experience mode: let the work fill the first viewport |
-| Kids, games, consumer fun | Bolder color and motion are earned here, still with real contrast |
+| Always, immediately before the first UI edit | `references/impeccable/craft-floor.md` |
+| Always (Tailwind is the default styling layer) | `references/tailwind/tailwind-v4.md` |
+| shadcn projects (the default) | `references/shadcn/UPSTREAM-SKILL.md`, then `rules/styling.md`, `rules/composition.md`, `rules/icons.md`, `customization.md`; `rules/forms.md` for any form; `rules/base-vs-radix.md` once you know the project's base; `rules/chat.md` for chat UI; `design-system.md` when theming from a brand spec or building a design system. Run `npx shadcn@latest docs <component>` for each component you use. |
+| Always | `references/modern-web-guidance/INDEX.md`, then the guide for every capability listed in the plan, plus `guides/css/css.md`, `guides/html/html.md`, `guides/accessibility/accessibility.md` |
+| Forms, inputs, validation | `guides/forms/forms.md` + the matching form guides; `references/impeccable/harden.md` |
+| Images, fonts, heavy content, lists | `guides/performance/` guides from the index; `references/impeccable/optimize.md` |
+| Typography and color for a new world | `references/impeccable/typeset.md`, `references/impeccable/colorize.md` |
+| Layout and responsiveness | `references/impeccable/layout.md`, `references/impeccable/adapt.md` |
+| Any motion | `references/impeccable/animate.md`; `python3 .../search.py "<effect>" --domain ux` for timing rules |
+| Empty states, first run, onboarding | `references/impeccable/onboard.md` |
+| Persuade or Experience surfaces | `references/impeccable/bolder.md` and `delight.md` (`overdrive.md` only when the brief asks for spectacle) |
+| Operate surfaces that feel busy | `references/impeccable/quieter.md`, `distill.md` |
+| Charts, data tables | `python3 .../search.py "<chart need>" --domain chart` |
+| Copy of any kind | `references/anthropic-design/ux-copy.md`; `references/impeccable/clarify.md` |
+| React or Next.js | `references/vercel/react-best-practices/UPSTREAM-SKILL.md` (the rule index), then every CRITICAL and HIGH rule file in `rules/` that touches this build (`async-*`, `bundle-*`, `server-*` for Next.js), plus the MEDIUM rules for patterns you use. `references/vercel/composition-patterns/UPSTREAM-SKILL.md` and its rules for any reusable component. `python3 .../search.py "<topic>" --stack react` (or `nextjs`). |
+| Route or state-change animation in React | `references/vercel/react-view-transitions/UPSTREAM-SKILL.md` and its `references/` |
+| React Native or Expo | `references/vercel/react-native-skills/UPSTREAM-SKILL.md` and its rules |
+| Other stacks (Vue, Svelte, Astro, Tailwind, shadcn...) | `python3 .../search.py "<topic>" --stack <stack>` |
+| Docs, help, changelogs (Read mode) | `references/vercel/writing-guidelines/command.md` |
 
-## 4. Build to the system
+Note what you read; it goes in the sources ledger at delivery.
 
-### Tokens first
+### G4 Build to the system
 
-Define custom properties on `:root` and use them everywhere; avoid literal colors and sizes inside components (trivial values like `0` or `transparent` are fine). Scale the tiers to the project: a one-off demo needs one tier; a product needs literal -> semantic -> UI -> component tokens. Check for existing token names before inventing new ones.
+The defaults below are the floor the references elaborate on; the references win when they're more specific.
+
+**Tokens first.** Every visual value is a token; components use semantic utilities (`bg-primary`, `text-muted-foreground`), never stock palette classes or raw hex. Check for existing token names before inventing new ones.
+
+**Theme shadcn from the world.** After `init`, open the project's global CSS file (`tailwindCssFile` from `npx shadcn@latest info`) and replace the preset values with the plan's token map:
+
+1. Set every shadcn variable on `:root` and `.dark` from the world (`--background`, `--foreground`, `--card`, `--popover`, `--primary`, `--secondary`, `--muted`, `--accent`, `--destructive`, `--border`, `--input`, `--ring`, `--chart-1..5`, `--sidebar-*`), each pair checked for contrast. Neutrals are tinted toward the world's hue, not zinc.
+2. Load the world's fonts (`next/font` in Next.js, `@fontsource` or a `<link>` in Vite) and map them in `@theme inline` (`--font-sans`, plus a display family). Remove the preset font if the world didn't choose it.
+3. Set `--radius` (or pin each `--radius-*`) and an own `--shadow-*` scale from the world's shape language.
+4. Add world tokens shadcn lacks (display sizes, easing, a signature color) to `@theme`, following `references/tailwind/tailwind-v4.md` §2.
+5. Restyle components by editing their `cva` variants in `components/ui/` (change control heights together), not by overriding colors or type through `className`. `className` is for layout.
+6. Compose pages from shadcn parts plus custom sections; the section map comes from the plan, not from a block gallery.
+
+For a plain-CSS project (the incumbent isn't Tailwind), use the same token set as custom properties:
 
 ```css
 @layer reset, base, tokens, components, utilities;
+@layer reset { *, *::before, *::after { box-sizing: border-box; } }
 @layer tokens {
   :root {
     color-scheme: light dark;
-    --ink: oklch(22% 0.02 250);           /* text, tinted toward the brand hue, never pure gray */
-    --paper: oklch(98.5% 0.004 250);      /* a ground chosen from the world, not reflexive cream */
-    --accent: oklch(58% 0.16 35);         /* used sparingly: actions and state */
+    --ink: oklch(22% 0.02 250);          /* text, tinted toward the brand hue, never pure gray */
+    --paper: oklch(98.5% 0.004 250);     /* a ground chosen from the world, not reflexive cream */
+    --accent: oklch(58% 0.16 35);        /* actions and state only */
     --accent-soft: color-mix(in oklab, var(--accent), var(--paper) 85%);
-    --font-display: "Your Display Face", serif;
-    --font-text: "Your Text Face", system-ui, sans-serif;
-    --step-0: 1rem;  --step-1: 1.25rem;  --step-2: 1.563rem;  --step-3: clamp(1.95rem, 1.4rem + 2.2vw, 3.05rem);
+    --font-display: "Display Face", serif;
+    --font-text: "Text Face", system-ui, sans-serif;
+    --step-0: 1rem; --step-1: 1.25rem; --step-2: 1.563rem; --step-3: clamp(1.95rem, 1.4rem + 2.2vw, 3.05rem);
     --space-1: .25rem; --space-2: .5rem; --space-3: 1rem; --space-4: 1.5rem; --space-5: 3rem; --space-6: 6rem;
     --radius-s: 4px; --radius-m: 10px;
     --shadow-1: 0 1px 2px oklch(0% 0 0 / .08), 0 4px 12px oklch(0% 0 0 / .06);
@@ -105,324 +242,123 @@ Define custom properties on `:root` and use them everywhere; avoid literal color
 }
 ```
 
-### Typography
+The `box-sizing` reset matters: without it `min-block-size` plus padding makes buttons and inputs taller than intended.
 
-- Pair a display face with real character and a workhorse text face. Load real fonts (self-hosted or a font service); a system face as the display voice of a branded page reads as unfinished.
-- Make the scale obvious: at least a 1.25x step between heading and body roles, with weight changes reinforcing it.
-- Body measure 60-75 characters (`max-inline-size: 65ch`), unitless `line-height` around 1.5 for body, tighter (1.05-1.2) for display.
-- Sizes in `rem`, never `px`. Fluid display sizes with `clamp(min-rem, rem + vw, max-rem)`, keeping max at most 2.5x min so browser zoom can still reach 200%.
-- `text-wrap: balance` on headings, `text-wrap: pretty` on body paragraphs (not on `*`). No justified text unless `hyphens: auto` and `lang` are set.
-- Don't track display type tighter than about -0.04em; don't widen tracking on body text; uppercase only for short labels.
-- Never set a fixed `height` on anything that contains text; use `min-block-size` so text spacing and zoom don't clip.
-- `font-variant-numeric: tabular-nums` where digits must line up: counters, timers, columns of figures. Apply it to those elements, not to `body`: in many fonts tabular figures also widen commas, periods and colons, so prose and amounts like "RM 4.8M" come out gappy. Check a rendered number before committing.
-- Check where display lines break. An emphasized phrase in a headline should start its own line (`display: block`) rather than begin mid-line.
+**Typography.** A display face with character and a workhorse text face, loaded for real (`font-display: swap`). At least 1.25x between heading and body roles. Body measure 60-75ch, unitless line-height near 1.5 (1.05-1.2 for display). Sizes in `rem`; fluid display with `clamp()`, max at most 2.5x min so zoom still reaches 200%. `text-wrap: balance` on headings, `pretty` on paragraphs. Tracking no tighter than -0.04em; uppercase only for short labels. No fixed `height` on anything holding text. `tabular-nums` only on elements where digits align (counters, figure columns), never on `body`: many fonts widen punctuation in tabular mode, so "RM 4.8M" goes gappy. An emphasized phrase in a headline starts its own line.
 
-### Color
+**Color.** A neutral ramp tinted toward the brand hue, one accent used sparingly, semantic success/warning/danger. Contrast 4.5:1 for body text; 3:1 for large text, icons, input borders, focus rings. Secondary text on colored surfaces is tinted from that surface, never gray. Never color alone for state. Tints via `color-mix(in oklab, ...)`; don't mix neutrals in `oklch`. Honor `prefers-color-scheme` and add `forced-colors` fallbacks where shadows or gradients carry boundaries.
 
-- One committed palette: a neutral ramp tinted toward the brand hue, one accent, semantic success/warning/danger colors. Use the accent sparingly so it keeps meaning.
-- Contrast: 4.5:1 for body text, 3:1 for large text, icons, input borders, focus indicators and other component boundaries.
-- On colored surfaces, tint secondary text from that surface's hue (or use near-white/near-black); gray text on color looks washed out.
-- Never use color alone for state; pair it with an icon, text or shape.
-- Generate tints with `color-mix(in oklab, ...)` toward white/black or the paper color. Don't mix neutrals in `oklch` (low-chroma colors can shift pink in Chromium), and don't rely on changing only the `oklch` lightness channel (no gamut mapping yet).
-- Support `prefers-color-scheme` with `color-scheme` set so native controls match, and give tokens `@media (forced-colors: active)` fallbacks with system colors (`CanvasText`, `LinkText`, `Highlight`) where you rely on shadows or gradients to show boundaries.
+**Space, shape, depth.** Tight inside groups, generous between them, more space above a heading than below. One radius scale; shadows with offset and blur from one elevation scale. Prefer spacing, type and dividers over boxes; never nest cards.
 
-### Space, shape and depth
+**Theme the parts you didn't draw**: `::selection`, `caret-color`, `accent-color`, `scrollbar-color`, `:focus-visible`, `text-underline-offset`, `<meta name="theme-color">`.
 
-- Vary spacing deliberately: tight inside groups, generous between groups, more space above a heading than below it. One spacing value everywhere reads as machine-made.
-- A consistent radius scale. Shadows have an offset and a soft blur and come from one elevation scale.
-- Prefer spacing, type and dividers over boxes. Cards are a container of last resort, and never nest cards.
+**Icons and imagery.** One icon library, one stroke weight; no emoji as icons. Real imagery or none; no hero art from piles of SVG primitives; no placeholder `src`. Images get dimensions or `aspect-ratio`, `loading="lazy"` below the fold, `fetchpriority="high"` on the hero.
 
-### Theme the parts you didn't draw
+**Motion.** One authored moment per view. Animate `transform`/`opacity` (and `clip-path`, `filter` when smooth); never `transition: all`. Exponential ease-out; no bounce. 150-250ms for micro-interactions, exits about two-thirds of entrances, 30-50ms stagger. Content starts visible; a failed script never leaves it at `opacity: 0`. Reduced motion per rule (`no-preference` to opt in decorative motion, `reduce` to soften meaningful motion), not a global `0.01ms` hack. Auto-motion over five seconds gets a pause control.
 
-The cheapest signal that a page was designed rather than assembled: style `::selection`, `caret-color`, `accent-color` for native checkboxes/radios/ranges, `scrollbar-color`, `:focus-visible` rings, `text-underline-offset` and link underlines, plus `<meta name="theme-color">` matching the page background.
+**CSS architecture.** `@layer` order up front, `:where()` for zero-specificity defaults, native nesting, `:has()` for parent-from-child state, `@scope` where proximity should win. Reset specific elements, not everything through `*`. Logical properties where layout should flip in RTL.
 
-### Icons and imagery
+**Layout.** Container queries for components, media queries for page structure. `dvh`/`svh`, `env(safe-area-inset-*)`. `minmax(0, 1fr)` for tracks holding text, `min-inline-size: 0` on flex children, `overflow-wrap: anywhere` for emails, URLs and IDs. Wide tables in a focusable, labeled scroll region with a sticky first column. Decorations that hang outside their box need a clipping ancestor on narrow screens. No horizontal scroll at 320px; no disabled zoom. Sticky bars stay one compact row; no modals on load.
 
-- One icon library, one stroke weight, one style per hierarchy level (don't mix filled and outline at the same level). No emoji standing in for icons.
-- Real imagery or none. Don't build hero illustrations from piles of SVG circles and rectangles; don't ship empty or placeholder `src`; don't bury an image under a near-opaque gradient.
-- Images get `width`/`height` or `aspect-ratio`; below-the-fold images get `loading="lazy"`; the hero image gets `fetchpriority="high"`.
+**Components and primitives.** In a shadcn project use its components for overlays, menus, forms and feedback (Dialog, Sheet, Popover, DropdownMenu, Field, Empty, Alert, Skeleton...): they already wrap accessible primitives, and the shadcn rules govern their composition. Outside shadcn, or for what it doesn't cover, native primitives come first: `<dialog>` + `showModal()`, `popover` + `popovertarget`/`commandfor`, `<details>`, anchor positioning, view transitions, scroll-driven animations, `@starting-style` with `transition-behavior: allow-discrete`. Baseline widely available features need no fallback; newer ones get feature detection and the fallback the guide specifies, unless the user set a browser policy.
 
-### Motion
+**Accessibility floor.** Landmarks, one `h1`, no skipped levels, `lang`, unique `<title>`. Native elements before ARIA. Visible `<label for>` on every input; hints and errors via `aria-describedby`. Visible focus with 3:1 contrast, never hidden under sticky UI. Targets at least 24x24 (primary touch about 44x44). Named icon buttons, `aria-hidden` decorative icons, alt text. `aria-live="polite"` for async messages; keyboard alternatives for drag and gestures.
 
-- One authored moment per view beats scattered effects. Don't give every section the same fade-up entrance.
-- Animate `transform` and `opacity` (plus `clip-path`, `filter`, `backdrop-filter` when smooth); never `transition: all`. Exponential ease-out (quart/quint/expo); no bounce or elastic easing.
-- Micro-interactions around 150-250ms; exits faster than entrances (about two-thirds); list stagger 30-50ms per item.
-- Elements start visible. A reveal must never leave content at `opacity: 0` if a script fails.
-- Respect reduced motion per rule, not with a global `0.01ms` hack: opt in with `@media (prefers-reduced-motion: no-preference)` when the animation is purely decorative; use `@media (prefers-reduced-motion: reduce)` to soften parameters when the motion carries meaning. Keep color and opacity transitions.
-- Auto-moving content that lasts more than five seconds needs a visible pause control. Nothing flashes more than three times per second.
+**Forms.** Right `type`, `inputmode`, `name`, `autocomplete`; never block paste; validate on blur, clear errors as soon as valid, focus the first error on submit; keep input on error; submit stays enabled until the request starts.
 
-## 5. Modern platform defaults (and the craft floor)
+### G5 Render and measure
 
-### CSS architecture
-
-- Declare `@layer` order up front; use `:where()` to keep incidental selectors at zero specificity. No BEM needed for specificity management.
-- Reset specific elements (`body`, headings, `figure`, `fieldset`...) rather than styling everything through `*`. The one `*` rule worth having is `box-sizing: border-box`, kept in the lowest layer: without it, `min-block-size` plus padding makes buttons and inputs taller than intended.
-- Express intent: `li:not(:last-child)` instead of setting then undoing; `button:hover:not(:disabled)` so rule order can't break states.
-- `:has()` for parent-from-child state instead of JS-managed classes; `@scope` when proximity should win; native nesting for grouping.
-- Prefer built-ins over variables: `currentColor`, `inherit`, `em`, container units. Use logical properties where the layout should flip in right-to-left languages, physical ones where it shouldn't.
-
-### Layout and responsiveness
-
-- Container queries (`container-type: inline-size`, `@container`, `cqi` units) so components adapt to the space they get; media queries for page-level structure.
-- `dvh`/`svh` instead of `vh` on mobile; `env(safe-area-inset-*)` for full-bleed layouts.
-- Grid and flex over JS measurement. Use `minmax(0, 1fr)` rather than bare `1fr` for tracks holding text, give flex children `min-inline-size: 0`, and let emails, URLs and IDs wrap with `overflow-wrap: anywhere`; one long string otherwise blows out the whole layout on phones.
-- Wide data tables: wrap them in a focusable, labeled scroll region with a visible scroll affordance (edge shadows), make the first column sticky, and put the columns people decide on first.
-- Decorative elements that hang outside their box (ribbons, tags, offset shapes) need a clipping ancestor (`overflow-x: clip`) or a smaller offset on narrow screens.
-- No horizontal scroll at 320px wide; text reflows at 200% zoom. Never disable zoom in the viewport meta.
-- Keep sticky bars to one compact row (well under 12% of the viewport); consider hiding the header while scrolling down. Don't open modals, newsletter prompts or interstitials on page load.
-
-### Native primitives before JavaScript
-
-Reach for the platform first, then adapt it to the framework:
-
-- `<dialog>` with `showModal()` for modal tasks (focus trapping and Esc come free); use a blocking dialog only for consequential actions.
-- The `popover` attribute with `popovertarget` (or `commandfor`/`command`) for menus, tooltips and overflow actions: top layer, light dismiss and Esc without z-index fights.
-- `<details>`/`<summary>` for FAQs and secondary content.
-- CSS anchor positioning for tooltips and dropdowns; view transitions for state and page changes; scroll-driven animations (`animation-timeline`) for scroll effects; `@starting-style` with `transition-behavior: allow-discrete` for entry/exit of `display:none` and top-layer elements.
-
-**Baseline policy.** Features that are Baseline "widely available" can be used without fallbacks. For newer or limited features, feature-detect (`@supports`, `'popover' in HTMLElement.prototype`) and provide a graceful fallback, unless the user has stated their own browser-support policy. Load polyfills only when the feature is missing.
-
-### Accessibility floor
-
-- Landmarks (`header`, `nav`, `main`, `footer`), one `h1`, no skipped heading levels, real lists and tables, `lang` on `<html>`, a unique `<title>`.
-- Native elements before ARIA: `<button>` for actions, `<a href>` for navigation, never a clickable `<div>`.
-- Every input has a visible `<label for>`; placeholders are examples, not labels; hints and errors connect with `aria-describedby`.
-- Visible `:focus-visible` indicators with 3:1 contrast; never remove outlines without a replacement; sticky UI must not cover the focused element.
-- Pointer targets at least 24x24 CSS px, primary touch targets about 44x44, with spacing between them.
-- Icon-only buttons get an accessible name; decorative icons get `aria-hidden="true"`; meaningful images get alt text.
-- Async messages (toasts, validation) announce through `aria-live="polite"` without stealing focus. Drag, swipe and gesture actions have a button or keyboard alternative.
-
-### Forms
-
-Correct `type`, `inputmode`, `name` and `autocomplete` on every field; never block paste; validate after the user leaves a field, not while typing; show errors inline beside the field, clear them as soon as the value is valid, and on a failed submit focus the first error (or a linked error summary). Keep the submit button enabled until the request starts, then show progress. Keep the user's input on error, and warn before leaving with unsaved changes.
-
-### The craft floor (check on the rendered result, not in your head)
-
-Run these together on each look at the render:
-
-- **Contrast** of body, placeholder and secondary text; text on images and colored surfaces.
-- **Hierarchy**: the eye lands on the right thing first; scale steps are obvious.
-- **Spacing rhythm** and heading proximity; no text touching container or viewport edges.
-- **Type**: measure, stragglers (one-word last lines), overflow with real copy at every width.
-- **States**: hover, focus, active, disabled, loading, error, empty, and very long or missing content.
-- **Browser surfaces** themed (selection, caret, scrollbars, focus, underlines, numerals).
-- **Coverage**: every requirement in the brief is present and findable within seconds.
-
-## 6. The AI-slop catalog
-
-Each item below is a default that generators reach for when nothing forces a choice. They are not illegal: a brief can ask for any of them. But if one appears and the brief did not ask for it, you were not deciding. Rewrite the element instead of softening it.
-
-**Color and surface**
-- Purple-to-blue or violet gradients; cyan or neon ink on near-black. -> A palette derived from the chosen world.
-- Warm cream/beige page background picked as the "tasteful" safe choice. -> A ground that comes from the world, or plain white/near-black.
-- Gradient text on headings or metrics. -> Solid color; emphasis through weight and size.
-- Colored glow shadows, zero-offset halos, radial "spotlight" blobs behind the hero. -> Neutral offset shadows from the elevation scale, or none.
-- Frosted glass and blur as decoration. -> Blur only where it signals a layer above (sheets, modals).
-- Hairline border plus wide soft shadow on every card in a row; decorative grid-line or stripe backgrounds. -> Plain surfaces, or a texture that belongs to the world.
-
-**Layout and components**
-- The feature grid of identical cards, each a rounded icon tile above a heading and two lines of text. -> Vary the structure; put icons inline with headings; use lists, tables or prose.
-- Cards nested inside cards. -> Flatten with spacing, type and dividers.
-- A colored stripe down one side of a rounded box (border-left, inset shadow), or a thick accent border on a rounded card. -> Full border, background tint or a leading label/icon.
-- The hero-metric block (giant number, small label, three supporting stats). -> Show the real evidence: a screenshot, a quote, a table.
-- Tiny uppercase kicker/eyebrow or pill chip above the headline; "01 / 02 / 03" section numbers. -> Let the heading carry its own weight. Treat kickers as banned unless the user explicitly asks; numbers only when the sequence matters.
-- Everything centered; every section the same height and the same entrance animation; one spacing value everywhere.
-- Pulsing "live" dots without live data, decorative blinking cursors, auto-scrolling marquees, hard 4px offset shadows outside a deliberate neobrutalist world, monospace used as a "technical" costume.
-- Emoji as icons; hero illustrations assembled from primitive SVG shapes.
-
-**Type**
-- Overused faces chosen by reflex: Inter, Roboto, Geist, Plus Jakarta Sans, Space Grotesk, Fraunces (fine when the brand already uses them).
-- An oversized italic serif headline as the hero; a full sentence blown up to display size; crushed negative tracking; a flat scale with less than 1.25x between levels.
-
-**Copy**
-- Buzzwords: streamline, empower, supercharge, unlock, seamless, world-class, enterprise-grade, next-generation, cutting-edge, revolutionize. -> A specific verb and noun saying what the product literally does.
-- Manufactured cadence: "Not a tool. A platform." / "X. No Y." repeated across sections; em-dash saturation; calling things "theater".
-- Generic CTAs ("Get started", "Learn more") everywhere; lorem ipsum or obviously fake testimonials and logos. -> Real or clearly placeholder content the user can swap.
-
-**Quality failures that look generated**
-- Low contrast, gray text on colored backgrounds, tight leading, lines over about 80 characters, cramped padding, body text flush to the viewport edge, headings floating closer to the previous block than their own content, skipped heading levels, text overflowing or overlapping, content stuck invisible after a failed reveal.
-
-## 7. Look, then goldfish review, then resolve
-
-### Look at it
-
-Render the page and look at screenshots at about 375px, 768px and 1280px wide, plus dark mode if supported. If a headless browser is available (Playwright, Puppeteer, Chrome), use it; otherwise open the file in a browser tool. Batch your checks: fix everything one look reveals before looking again. Scan the result against the slop catalog and the craft floor.
-
-Measure as well as look: at 375px, `document.documentElement.scrollWidth` must equal the viewport width. If it doesn't, list the elements whose right edge passes the viewport and fix the cause instead of hiding overflow on `body`. A minimal Playwright pass:
-
-```python
-from playwright.sync_api import sync_playwright
-import pathlib, sys
-url = pathlib.Path(sys.argv[1]).resolve().as_uri()
-with sync_playwright() as p:
-    b = p.chromium.launch()  # or executable_path="/usr/bin/google-chrome"
-    for w, scheme in [(375, "light"), (768, "light"), (1280, "light"), (1280, "dark")]:
-        pg = b.new_page(viewport={"width": w, "height": 900}, color_scheme=scheme)
-        errors = []; pg.on("pageerror", lambda e: errors.append(str(e)))
-        pg.goto(url); pg.wait_for_timeout(1200)
-        sw, wide = pg.evaluate("""(() => {
-          const vw = document.documentElement.clientWidth;
-          const inScroller = el => { for (let a = el.parentElement; a && a !== document.body; a = a.parentElement)
-            if (/auto|scroll|hidden|clip/.test(getComputedStyle(a).overflowX)) return true; return false; };
-          const wide = [...document.querySelectorAll('body *')]
-            .filter(e => e.getBoundingClientRect().right > vw + 1 && !inScroller(e))
-            .map(e => e.tagName + '.' + e.className).slice(0, 8);
-          return [document.documentElement.scrollWidth, wide];
-        })()""")
-        pg.screenshot(path=f"shot-{w}-{scheme}.png", full_page=True)
-        print(w, scheme, "scrollWidth:", sw, "overflowing:", wide, "errors:", errors)
-    b.close()
+```
+python3 <skill>/scripts/render_check.py <file.html or http://localhost:PORT/path> --out <dir>
 ```
 
-Then use it: click through the main controls, open and close dialogs with the keyboard, trigger the empty and error states, and read any text the interface generates from templates (summaries, counts, plurals). Stitched strings often produce copy like "whole beans, whole beans".
+It screenshots 375, 768 and 1280px in light plus dark at the widest and narrowest, and reports overflow (with the offending elements), page and console errors, heading structure, unsized or alt-less images, small targets, unnamed buttons, tiny text, fonts that failed to load, and slop tells (gradient text, `transition: all`, side stripes, kickers, reflex fonts). Needs Python Playwright; if it's missing, ask to install it (`pip install playwright && playwright install chromium`) or use a browser tool and check the same things by hand.
 
-### Goldfish review (fresh eyes)
+Look at every screenshot. Fix everything one look reveals before rendering again. Then use it: click through the main controls, open and close dialogs with the keyboard, trigger empty and error states, and read every string the interface builds from templates (stitched strings produce copy like "whole beans, whole beans").
 
-The agent that built the page cannot see its own defaults; it remembers what it meant, not what it made. So the review is done by a "goldfish": a reviewer with no memory of the conversation.
+### G6 Goldfish review of the result
 
-- **With a subagent tool:** spawn a fresh, read-only reviewer. Give it only the screenshots (or the rendered file path), the brief from section 2, and the rubric below. Do not pass your reasoning, the conversation, or your opinion of the work; that context is exactly what the review is meant to be free of.
-- **Without one:** do a cold read. Look at the screenshots before re-reading any code, answer the rubric literally, and tell the user it was a self-review rather than an independent one. A same-context review is weaker; say so instead of implying otherwise.
+Spawn two fresh read-only reviewers in parallel (one for a refinement). Give each only what's listed, never your reasoning or the conversation:
 
-Reviewer rubric:
+- **Visual goldfish**: the screenshots, the brief block (not the full plan, so it judges what a visitor sees), `references/impeccable/critique-rubric.md`, `references/anthropic-design/design-critique.md`, section 9 of this file, and `references/ui-ux-pro-max/pro-rules.md` (its pre-delivery checklist). Rubric below.
+- **Code goldfish**: the source files, `report.json`, `references/vercel/web-interface-guidelines/command.md`, `references/anthropic-design/accessibility-review.md`, the Critical Rules of `references/shadcn/UPSTREAM-SKILL.md` with its `rules/` files, §8 of `references/tailwind/tailwind-v4.md`, and for React the Vercel rule index files. It reports in `file:line - issue -> fix` form, and also flags preset shadcn values left in the global CSS.
 
-1. **First two seconds.** What draws the eye first, and is that right? Is the purpose obvious? Would a stranger guess this was AI-generated? Name the specific tells.
-2. **Brief fit.** Does it serve the stated audience, mode and job? Is every required element present and easy to find?
-3. **Hierarchy and layout.** Reading order, emphasis, spacing rhythm, alignment, density for the mode.
-4. **Consistency.** Tokens, type, radius, icons and component behavior applied evenly.
-5. **Accessibility.** Contrast, focus visibility, target sizes, text size, labels, alt text.
-6. **Copy.** Specific, human, consistent; no buzzwords or filler.
+Visual rubric:
 
-Each finding: severity (Blocker / Major / Nit), where it is, what is wrong, and a concrete fix.
+1. **First two seconds.** What draws the eye first, and is that right? Is the purpose obvious? Would a stranger guess this was AI-generated? Name the tells.
+2. **Brief fit.** Serves the audience, mode and job? Every required element present and findable?
+3. **Hierarchy and layout.** Reading order, emphasis, rhythm, alignment, density for the mode.
+4. **Consistency.** Tokens, type, radius, icons and behavior applied evenly.
+5. **Accessibility.** Contrast, focus, targets, text size, labels.
+6. **Copy.** Specific, human, consistent; no buzzwords; no invented facts.
 
-### Resolve (back in the elephant's context)
+Each finding: severity (Blocker / Major / Nit), where, what's wrong, a concrete fix.
 
-Sort every finding into one bucket:
+**Without a subagent tool:** look at the screenshots before re-reading any code, answer both rubrics literally, and tell the user it was a self-review.
 
-- **Fix** - the finding is valid. Change the design.
-- **Contest** - the reviewer misread something. Cite evidence it could have seen: a line in the brief, an explicit user instruction, a visible element. "It was intentional" is not evidence.
-- **Escalate** - it is a real trade-off only the user can decide (brand risk, content they must supply, a pinned choice the reviewer dislikes). Put it to the user; don't silently pick.
-- **Decline** - a nit not worth changing. Note it.
+**Resolve** every finding, in the elephant's context:
 
-Two guards: don't add things only to satisfy a reviewer who lacks context the real visitor would have; and never contest a comprehension gap. If a fresh reader can't tell what the page is for, the page is missing something.
+- **Fix**: valid; change the design.
+- **Contest**: the reviewer misread something. Cite evidence it could have seen (a brief line, a user instruction, a visible element). "It was intentional" is not evidence.
+- **Escalate**: a real trade-off only the user can decide (brand risk, content they must supply, a pinned choice the reviewer dislikes).
+- **Decline**: a nit not worth changing; note it.
 
-**When to stop:** two consecutive rounds with no unsettled Blocker or Major findings, or three rounds at most. Then list any open findings by severity and ask the user how to proceed. Scale the loop to the work: a small refinement needs only the craft floor; a new page or redesign gets the full loop.
+Don't add things only to satisfy a reviewer who lacks context a real visitor would have, and never contest a comprehension gap: if a fresh reader can't tell what the page is for, the page is missing something.
 
-## 8. Critique and audit formats
+**When to stop:** two consecutive rounds with no unsettled Blocker or Major, or three rounds at most. Re-render (G5) after each round of fixes. Then list open findings by severity.
 
-### Design critique (screenshots, mockups, live pages)
+## 6. Critique and audit
 
-Match the feedback to the stage: exploration gets direction-level notes, final polish gets details. Be specific ("the CTA competes with the nav for attention" not "the layout is confusing"), explain why, propose a fix, and say what works.
+**Design critique** (screenshots, mockups, live pages): render first if you can, then follow `references/anthropic-design/design-critique.md` with the heuristics in `references/impeccable/critique-rubric.md`. Match feedback to the stage (exploration gets direction, polish gets detail), be specific, explain why, propose a fix, and say what works. Always state whether it reads as generated and which tells. For the critique to be fresh, run it as a goldfish when a subagent tool exists.
 
-```markdown
-## Design critique: [name]
+**Code audit** (HTML/CSS/JSX): apply `references/vercel/web-interface-guidelines/command.md` (its output format), `references/anthropic-design/accessibility-review.md`, `references/impeccable/audit.md`, and for React the Vercel rule files. Group by file, one line per issue as `file:line - issue -> fix`, `✓ pass` for clean files, ordered by the priority list in "When sources disagree".
 
-**Overall impression** - one or two sentences: the strongest thing and the biggest opportunity.
-**Generated-looking?** - yes/no, and which tells.
+## 7. UX copy
 
-| Finding | Severity | Recommendation |
-|---|---|---|
-| ... | Blocker / Major / Nit | ... |
+Follow `references/anthropic-design/ux-copy.md` and `references/impeccable/clarify.md`. In short: verb-plus-object buttons ("Save changes", never "Submit"); errors say what happened, why, and how to fix it; empty states say what this is, why it's empty, and the action that fills it; confirmations name the action and its consequence; loading text ends with `…`. Curly quotes, non-breaking space between number and unit, `translate="no"` on brand names.
 
-**Hierarchy** - what draws the eye first; reading flow; emphasis.
-**Consistency** - type, spacing, color, components.
-**Accessibility** - contrast, targets, readability, labels.
-**What works** - two or three genuine strengths.
-**Top three changes** - in priority order, each with why and how.
+**Don't invent facts.** Statistics, prices, delivery times, customer counts, testimonials, guarantees and addresses come from the user. When the layout needs one you don't have, use a clearly marked placeholder and list it in the delivery. A made-up "10x faster" is both slop and a liability.
+
+## 8. Developer handoff
+
+Follow `references/anthropic-design/design-handoff.md`: overview, layout grid and breakpoints, tokens by name, components with variants, a states table (default, hover, focus, active, disabled, loading, error, empty), responsive behavior, edge cases (long text, slow network, missing data), motion specs with reduced-motion behavior, and accessibility (focus order, roles, keyboard, announcements).
+
+## 9. The AI-slop catalog
+
+Defaults generators reach for when nothing forces a choice. A brief can ask for any of them; if one appears and the brief didn't ask, you weren't deciding. Rewrite the element instead of softening it.
+
+**Color and surface**: purple-to-blue or violet gradients; cyan or neon on near-black; reflexive warm cream backgrounds; gradient text; colored glow shadows, zero-offset halos, radial spotlight blobs; frosted glass as decoration; hairline border plus wide soft shadow on every card; decorative grid or stripe backgrounds.
+
+**Layout and components**: the grid of identical icon-tile cards; cards in cards; a colored stripe down one side of a rounded box; the hero-metric block (giant number, small label, three stats); kicker or eyebrow labels above headlines (banned unless the user explicitly asks); "01 / 02 / 03" numbering when sequence doesn't matter; everything centered; every section the same height and entrance animation; one spacing value everywhere; pulsing "live" dots without live data; blinking cursors; marquees; hard offset shadows outside a deliberate neobrutalist world; monospace as a "technical" costume; emoji icons; hero art from SVG primitives.
+
+**Stock shadcn and Tailwind**: the preset palette and font left in place; zinc/slate neutrals with one blue or violet primary; `rounded-xl` cards with `shadow-sm` as every section's container; a page of gallery blocks stacked in their authors' styles; stock palette classes (`bg-indigo-600`, `text-slate-500`) in components; `max-w-7xl mx-auto` center column with `py-24` on every section; a Badge pill above the hero headline.
+
+**Type**: reflex faces (Inter, Roboto, Geist, Plus Jakarta Sans, Space Grotesk, Fraunces, Poppins) when the brand didn't choose them; oversized italic serif heroes; a full sentence at display size; crushed tracking; a flat scale.
+
+**Copy**: streamline, empower, supercharge, unlock, seamless, world-class, enterprise-grade, next-generation, cutting-edge, revolutionize; "Not a tool. A platform." cadence; em-dash saturation; "Get started" and "Learn more" everywhere; lorem ipsum; fake testimonials and logos.
+
+**Quality failures that look generated**: low contrast, gray on color, tight leading, lines over 80 characters, cramped padding, text flush to the viewport edge, headings closer to the previous block than to their own content, overflow, content stuck invisible after a failed reveal.
+
+## 10. G7 Deliver
+
+Before handing over, confirm on the rendered result: brief honored and the world visible; nothing from section 9 unless asked; no overflow at any width; contrast passes in every theme; full keyboard path with visible focus; all states designed; semantic HTML; tokens used consistently; real fonts load; images sized; motion handles reduced-motion; copy specific with no invented facts; controls exercised; browser surfaces themed; both goldfish reviews done or self-review disclosed.
+
+Then tell the user, briefly: the direction and why; what the plan review and result review changed; open trade-offs and placeholders they must fill; and the sources ledger, so they can see every source was applied:
+
+```
+Sources applied
+- Stack: Next.js + Tailwind v4 + shadcn (radix); theme rebuilt from the world, preset values removed
+- shadcn: styling, composition, icons, forms rules; Button, NavigationMenu, Sheet, Accordion, Field
+- Tailwind: @theme tokens, shadcn bridge, dark variant
+- Impeccable: craft-floor, mode-persuade, typeset, layout, animate
+- UI UX Pro Max: --design-system "<query>" (pattern and avoid list kept, palette rejected as the rut); --stack react
+- Modern Web Guidance: dialog, popover, form validation; css, html, accessibility
+- Vercel: async-parallel, bundle-dynamic-imports, rerender-no-inline-components; composition patterns; Web Interface Guidelines review
+- Anthropic design: ux-copy, design-critique, accessibility-review
+- Goldfish: plan review (2 fixed, 1 escalated); result review, 2 rounds (7 fixed, 1 contested)
 ```
 
-### Code audit (HTML/CSS/JSX files)
-
-Group by file, one terse line per issue in `file:line - issue -> fix` form, no preamble, `✓ pass` for clean files. Order by the priority list below.
-
-### Priority when rules compete
-
-1. The user's brief and explicit choices
-2. Accessibility (contrast, focus, labels, keyboard)
-3. Touch and interaction (targets, feedback, no hover-only actions)
-4. Performance (layout shift, image weight, main-thread work)
-5. Style coherence with the chosen world
-6. Layout and responsiveness
-7. Typography and color
-8. Motion
-9. Forms and feedback
-10. Navigation and state (URL reflects filters, tabs and pagination; back works)
-11. Charts and data display (legends, labels, not color alone)
-
-## 9. UX copy
-
-Write the product's own language: clear, concise, consistent, useful, human. Active voice, second person, numerals for counts, the same term for the same thing everywhere.
-
-- **Buttons and CTAs**: verb plus object, matching the outcome ("Save changes", "Download statement"), never "Submit" or "OK".
-- **Errors**: what happened, why, and how to fix it ("Card declined by your bank. Try another card or contact your bank.").
-- **Empty states**: what this area is, why it's empty, and the action that fills it.
-- **Confirmations**: name the action and its consequence ("Delete 3 files? This can't be undone.") with action-labeled buttons ("Delete files" / "Keep files").
-- **Loading**: say what is happening and end with an ellipsis character ("Saving…").
-- Typography details: `…` not `...`, curly quotes, a non-breaking space between number and unit (`10&nbsp;MB`), `translate="no"` on brand names and code tokens.
-- **Don't invent facts.** Statistics, prices, delivery times, customer counts, testimonials, guarantees and addresses come from the user. When the layout needs one you don't have, write a clearly marked placeholder and list it in your summary, or ask. A made-up "10x faster" is both slop and a liability.
-
-When asked for copy, give a recommended version, two or three alternatives with the tone each suits, a one-line rationale, and localization notes (idioms, text expansion).
-
-## 10. Developer handoff
-
-When a design is ready for engineering, spec what a developer would otherwise guess, using token names rather than raw values and explaining the why behind non-obvious choices:
-
-- Overview (what it does, who uses it) and layout grid with breakpoints
-- Tokens used (name, value, usage)
-- Components with variants and props
-- A states table: default, hover, focus, active, disabled, loading, error, empty
-- Responsive behavior per breakpoint
-- Edge cases: minimum and maximum content, long translations, slow network, missing data
-- Motion: trigger, property, duration, easing, reduced-motion behavior
-- Accessibility: focus order, names and roles, keyboard interactions, announcements
-
-## 11. React and Next.js
-
-Apply these when the stack is React. They are ordered by impact; fix higher ones first.
-
-1. **Waterfalls**: start independent work together (`Promise.all`), move `await` into the branch that needs it, check cheap conditions before awaiting, stream slow parts behind `<Suspense>`.
-2. **Bundle size**: import from the source module, not barrel files; `next/dynamic` or `lazy()` for heavy, below-the-fold or rarely used components; load analytics and third-party scripts after hydration; preload on hover/focus intent.
-3. **Server**: dedupe per-request work with `React.cache()`; pass only the fields client components need; no mutable module-level request state; authenticate server actions like API routes; use `after()` for non-blocking work.
-4. **Client data**: dedupe fetching (SWR, React Query); passive scroll/touch listeners; version anything kept in localStorage.
-5. **Re-renders**: derive values during render instead of syncing state in effects; functional `setState`; primitive effect dependencies; never define components inside components; `startTransition`/`useDeferredValue` for non-urgent updates; refs for fast-changing values that don't affect render.
-6. **Rendering**: `content-visibility: auto` or virtualization for lists over about 50 items; ternaries instead of `&&` for conditional JSX; hoist static JSX; guard date/locale rendering against hydration mismatch.
-
-**Composition**: avoid boolean-prop proliferation (`<Card compact bordered withHeader>`); prefer compound components (`<Card><Card.Header/></Card>`) or explicit variant components; `children` over `renderX` props; let a provider own state and expose a small interface. On React 19, skip `forwardRef` (refs are props) and prefer `use()` over `useContext()`.
-
-**Platform features inside React**: keep newly shipped HTML attributes (`popover`, `commandfor`, `interestfor`) instead of deleting them to silence types; spread or cast them. Generate per-instance IDs and anchor names with `useId()`. Call `showModal()` through a ref. Keep `:root` tokens and `@starting-style` blocks global, not inside scoped CSS. Guard `window` and polyfill imports for SSR.
-
-**Interface rules**: links for navigation (so Cmd/Ctrl-click works), URL state for filters/tabs/pagination, `Intl.NumberFormat` and `Intl.DateTimeFormat` instead of hand formatting, `width`/`height` on images, inputs with `value` also get `onChange`, destructive actions get confirmation or undo.
-
-## 12. Pre-delivery checklist
-
-Before handing anything over, confirm on the rendered result:
-
-- [ ] Brief honored; the chosen world is visible; nothing from the slop catalog appears unless the brief asked for it
-- [ ] Screenshots checked at ~375, ~768 and ~1280px (and dark mode if supported); no horizontal scroll, no overflow, no clipped text
-- [ ] Body text 4.5:1, large text and UI boundaries 3:1, in every theme
-- [ ] Visible focus on every interactive element; full keyboard path; nothing hidden under sticky bars
-- [ ] Targets large enough; hover, active, disabled, loading, error and empty states all designed
-- [ ] Semantic HTML: landmarks, one h1, ordered headings, labeled inputs, named icon buttons, alt text
-- [ ] Tokens used consistently; no stray literal colors or sizes
-- [ ] Real fonts load (with `font-display: swap`); type scale has clear steps; measure 60-75ch
-- [ ] Images sized (no layout shift), lazy below the fold, hero prioritized
-- [ ] Motion purposeful, interruptible, reduced-motion handled per rule, pause control for long auto-motion
-- [ ] Copy specific and human: action-labeled buttons, helpful errors and empty states, no buzzwords or lorem ipsum
-- [ ] No invented stats, prices, claims or testimonials; every placeholder is marked and listed for the user
-- [ ] Controls exercised in the browser: filters, dialogs (keyboard open/close, focus return), empty and error states, generated text read back
-- [ ] Browser surfaces themed (selection, caret, accent-color, scrollbars, focus, underlines, tabular numerals)
-- [ ] Goldfish review done (or self-review disclosed) and open findings listed for the user
-
-When you deliver, say in a few lines what direction you took and why, what the review changed, and any trade-offs left for the user to decide.
-
-## Optional: use the original tools when available
-
-This skill is self-contained, but when the environment allows running npm packages and the user is happy for you to do so, the upstream tools add depth:
-
-- **Modern Web Guidance search**: `npx -y modern-web-guidance@latest search "<2-5 word capability, e.g. light dismiss dialog>"`, then `npx -y modern-web-guidance@latest retrieve "<id>"` for the full guide with Baseline data and fallbacks. Search one capability at a time, without framework names; adapt the vanilla examples to the project's framework.
-- **Impeccable detector**: `npx impeccable detect <file, folder or http://localhost:port>` runs deterministic slop and quality rules (a rendered URL catches contrast and text-size issues that source scans miss). Treat findings as review prompts, not verdicts.
-- If the user already has the original skills installed (impeccable, ui-ux-pro-max, vercel-react-best-practices, web-design-guidelines, the Anthropic design plugin, EGM), their deeper references can be consulted for a specific topic; this skill's workflow still leads.
-
-If a command is blocked or offline, continue with the guidance above; nothing here depends on those tools.
+List only what was actually read and applied. If a source didn't apply (no React, so no Vercel React rules), say so in one line instead of dropping it silently.
 
 ---
-Distilled and rewritten from: pbakaus/impeccable (Apache-2.0), nextlevelbuilder/ui-ux-pro-max-skill (MIT), GoogleChrome/modern-web-guidance (Apache-2.0), vercel-labs/agent-skills (MIT), anthropics/knowledge-work-plugins/design (Apache-2.0), google/elephant-goldfish-model (Apache-2.0).
+Bundled sources keep their own licenses (see each folder's LICENSE and the repo's NOTICE): pbakaus/impeccable (Apache-2.0), nextlevelbuilder/ui-ux-pro-max-skill (MIT), GoogleChrome/modern-web-guidance (Apache-2.0), vercel-labs/agent-skills, web-interface-guidelines and writing-guidelines (MIT), anthropics/knowledge-work-plugins (Apache-2.0), google/elephant-goldfish-model (Apache-2.0).
