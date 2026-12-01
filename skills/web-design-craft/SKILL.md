@@ -38,7 +38,7 @@ The bundled files were written for their own tooling. When one tells you to run 
 | `python scripts/search.py ...` (UI UX Pro Max) | `python3 <skill>/references/ui-ux-pro-max/scripts/search.py ...` (stdlib only) |
 | Writing guidelines "fetch from URL" | Read `references/vercel/writing-guidelines/command.md` (bundled snapshot) |
 | A link to `new-work.md`, `critique.md` or `init.md` | Sections 3, 6 and 2 of this file |
-| The shadcn skill's injected `` !`npx shadcn@latest info --json` `` block, or a link to `./SKILL.md` or `../SKILL.md` inside a `references/` folder | Run `npx shadcn@latest info --json` yourself in the project; read `references/shadcn/UPSTREAM-SKILL.md` |
+| The shadcn skill's "Current Project Context" block (upstream injects `npx shadcn@latest info --json` output there), or a link to `./SKILL.md` or `../SKILL.md` inside a `references/` folder | Run `npx shadcn@latest info --json` yourself in the project (in a monorepo, add `-c <workspace>`; see the stack table); read `references/shadcn/UPSTREAM-SKILL.md` |
 | `npx shadcn@latest docs <component>` then "fetch the URLs" | Do it when network is available. Offline, use the component source the CLI installed in `components/ui/` and the rule files |
 
 ### When sources disagree
@@ -107,7 +107,7 @@ Build with shadcn/ui and Tailwind unless the situation says otherwise:
 | New project, app screen, dashboard or tool | `npx shadcn@latest init --template vite --name <app>` (React + Vite + Tailwind v4 + shadcn) |
 | New marketing site, landing page or anything that needs SEO or several routes | `npx shadcn@latest init --template next --name <app>` |
 | Existing React project with Tailwind, no shadcn | `npx shadcn@latest init` in the project (it's additive), then add components |
-| Existing project with shadcn (`components.json`) | Use it: `npx shadcn@latest info --json` for aliases, base (radix or base), icon library, Tailwind version and CSS file |
+| Existing project with shadcn (`components.json`) | Use it: `npx shadcn@latest info --json` for aliases, base (radix or base), icon library, Tailwind version and CSS file. In a monorepo, run shadcn commands against the workspace you're changing (`-c apps/web`); from the root, `info` returns a `monorepo_root` error that lists the workspaces |
 | Existing project on another styling system (CSS modules, styled-components, MUI...) | Refinement: keep the incumbent. New surface: ask once whether to add Tailwind + shadcn; if no answer, keep the incumbent. Never migrate silently. |
 | Vue, Nuxt or Svelte project | Tailwind v4 plus the community port (shadcn-vue, shadcn-svelte) if the project uses it or the user agrees; apply the same rules |
 | User explicitly wants one HTML file or no build step | Tailwind's browser build (`references/tailwind/tailwind-v4.md` §1) with shadcn's token names and component anatomy written by hand; say it's prototype-grade and give the CLI build command |
